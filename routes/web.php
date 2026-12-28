@@ -11,7 +11,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware('portfolio.owner')->group(function () {
         Route::get('manage-projects', [ProjectController::class, 'index'])
             ->name('projects.manage')
-            ->middleware('signed');
+            ->middleware('portfolio.signed');
         Route::post('projects', [ProjectController::class, 'store'])
             ->name('projects.store');
         Route::put('projects/{project}', [ProjectController::class, 'update'])

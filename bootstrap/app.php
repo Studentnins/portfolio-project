@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsurePortfolioOwner;
+use App\Http\Middleware\EnsureSignedManageProjectsUrl;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
@@ -20,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'portfolio.owner' => EnsurePortfolioOwner::class,
+            'portfolio.signed' => EnsureSignedManageProjectsUrl::class,
         ]);
 
         $middleware->web(append: [

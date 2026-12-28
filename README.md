@@ -81,7 +81,8 @@ visitor is redirected to login, while a signed-in non-owner receives a 403
 response.
 
 The dashboard uses a temporary signed URL for the Manage Projects page. Typing
-the plain `/manage-projects` address into another tab does not grant access.
+the plain `/manage-projects` address into another tab logs out the session and
+redirects to the login page.
 
 ## Browser Checks
 

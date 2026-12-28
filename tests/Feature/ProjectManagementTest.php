@@ -39,7 +39,11 @@ class ProjectManagementTest extends TestCase
 
         $this->actingAs($owner)
             ->get(route('projects.manage'))
-            ->assertForbidden();
+            ->assertRedirect(route('login'));
+
+        $this->assertGuest();
+
+        $this->actingAs($owner);
 
         $signedUrl = URL::temporarySignedRoute(
             'projects.manage',
