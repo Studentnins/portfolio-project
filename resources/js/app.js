@@ -25,7 +25,7 @@ void createInertiaApp({
     withApp: (app) => {
         app.use(formKitPlugin, defaultConfig());
         app.directive('focus', {
-            mounted: (el: HTMLElement, shouldFocus) => {
+            mounted: (el, shouldFocus) => {
                 if (shouldFocus.value !== false) {
                     el.focus();
                 }
