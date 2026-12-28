@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class ProjectManagementTest extends TestCase
@@ -26,6 +27,26 @@ class ProjectManagementTest extends TestCase
         ]));
 
         $this->get(route('projects.manage'))->assertForbidden();
+    }
+
+    public function test_owner_needs_a_signed_manage_projects_url(): void
+    {
+        config(['portfolio.owner_email' => 'owner@example.com']);
+
+        $owner = User::factory()->create([
+            'email' => 'owner@example.com',
+        ]);
+
+        $this->actingAs($owner)
+            ->get(route('projects.manage'))
+            ->assertForbidden();
+
+        $signedUrl = URL::temporarySignedRoute(
+            'projects.manage',
+            now()->addMinutes(5),
+        );
+
+        $this->get($signedUrl)->assertOk();
     }
 
     public function test_owner_can_create_update_and_delete_projects(): void

@@ -80,6 +80,9 @@ the project-management page and project mutation endpoints. A signed-out
 visitor is redirected to login, while a signed-in non-owner receives a 403
 response.
 
+The dashboard uses a temporary signed URL for the Manage Projects page. Typing
+the plain `/manage-projects` address into another tab does not grant access.
+
 ## Browser Checks
 
 - Public portfolio displays profile, skills, and latest saved projects.
