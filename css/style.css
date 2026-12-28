@@ -85,6 +85,7 @@ button {
     grid-template-columns: repeat(4,1fr);
     gap: 30px;
 }
+
 .about-box {
     min-height: 160px;
     padding: 30px 15px; /*15px able can udjust size on prefference*/

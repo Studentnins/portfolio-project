@@ -1,0 +1,87 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Project;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ProjectManagementTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guests_are_redirected_to_login_before_managing_projects(): void
+    {
+        $this->get(route('projects.manage'))
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_non_owner_cannot_manage_projects(): void
+    {
+        config(['portfolio.owner_email' => 'owner@example.com']);
+
+        $this->actingAs(User::factory()->create([
+            'email' => 'visitor@example.com',
+        ]));
+
+        $this->get(route('projects.manage'))->assertForbidden();
+    }
+
+    public function test_owner_can_create_update_and_delete_projects(): void
+    {
+        config(['portfolio.owner_email' => 'owner@example.com']);
+
+        $owner = User::factory()->create([
+            'email' => 'owner@example.com',
+        ]);
+
+        $this->actingAs($owner)
+            ->post(route('projects.store'), [
+                'title' => 'Portfolio App',
+                'description' => 'A Laravel and Vue portfolio.',
+                'category' => 'Web',
+                'project_url' => 'https://example.com',
+            ])
+            ->assertRedirect(route('projects.manage'));
+
+        $project = Project::where('title', 'Portfolio App')->firstOrFail();
+
+        $this->put(route('projects.update', $project), [
+            'title' => 'Updated Portfolio App',
+            'description' => 'Updated description.',
+            'category' => 'Information System',
+            'project_url' => 'https://example.com/updated',
+        ])->assertRedirect(route('projects.manage'));
+
+        $this->assertDatabaseHas('projects', [
+            'id' => $project->id,
+            'title' => 'Updated Portfolio App',
+        ]);
+
+        $this->delete(route('projects.destroy', $project))
+            ->assertRedirect(route('projects.manage'));
+
+        $this->assertDatabaseMissing('projects', [
+            'id' => $project->id,
+        ]);
+    }
+
+    public function test_project_title_is_required(): void
+    {
+        config(['portfolio.owner_email' => 'owner@example.com']);
+
+        $owner = User::factory()->create([
+            'email' => 'owner@example.com',
+        ]);
+
+        $this->actingAs($owner)
+            ->post(route('projects.store'), [
+                'title' => '',
+                'description' => 'Missing title.',
+            ])
+            ->assertSessionHasErrors('title');
+
+        $this->assertDatabaseCount('projects', 0);
+    }
+}
