@@ -68,7 +68,7 @@ class ProjectManagementTest extends TestCase
                 'category' => 'Web',
                 'project_url' => 'https://example.com',
             ])
-            ->assertRedirect(route('projects.manage'));
+            ->assertRedirectContains('/manage-projects?expires=');
 
         $project = Project::where('title', 'Portfolio App')->firstOrFail();
 
@@ -77,7 +77,7 @@ class ProjectManagementTest extends TestCase
             'description' => 'Updated description.',
             'category' => 'Information System',
             'project_url' => 'https://example.com/updated',
-        ])->assertRedirect(route('projects.manage'));
+        ])->assertRedirectContains('/manage-projects?expires=');
 
         $this->assertDatabaseHas('projects', [
             'id' => $project->id,
@@ -85,7 +85,7 @@ class ProjectManagementTest extends TestCase
         ]);
 
         $this->delete(route('projects.destroy', $project))
-            ->assertRedirect(route('projects.manage'));
+            ->assertRedirectContains('/manage-projects?expires=');
 
         $this->assertDatabaseMissing('projects', [
             'id' => $project->id,

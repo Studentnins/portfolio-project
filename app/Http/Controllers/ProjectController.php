@@ -5,11 +5,22 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ProjectRequest;
 use App\Models\Project;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\URL;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class ProjectController extends Controller
 {
+    private function manageProjectsRedirect(): RedirectResponse
+    {
+        return redirect()->to(
+            URL::temporarySignedRoute(
+                'projects.manage',
+                now()->addMinutes(5),
+            ),
+        );
+    }
+
     public function portfolio(): Response
     {
         return Inertia::render('Welcome', [
@@ -33,7 +44,7 @@ class ProjectController extends Controller
     {
         Project::create($request->validated());
 
-        return to_route('projects.manage')
+        return $this->manageProjectsRedirect()
             ->with('toast', [
                 'type' => 'success',
                 'message' => 'Project added successfully.',
@@ -44,7 +55,7 @@ class ProjectController extends Controller
     {
         $project->update($request->validated());
 
-        return to_route('projects.manage')
+        return $this->manageProjectsRedirect()
             ->with('toast', [
                 'type' => 'success',
                 'message' => 'Project updated successfully.',
@@ -55,7 +66,7 @@ class ProjectController extends Controller
     {
         $project->delete();
 
-        return to_route('projects.manage')
+        return $this->manageProjectsRedirect()
             ->with('toast', [
                 'type' => 'success',
                 'message' => 'Project deleted successfully.',

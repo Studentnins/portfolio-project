@@ -41,6 +41,7 @@ const form = reactive<ProjectForm>({
 const editingProject = ref<Project | null>(null);
 const formErrors = ref<Record<string, string>>({});
 const isSubmitting = ref(false);
+const formKey = ref(0);
 
 const inputClasses = {
     outer: 'mb-5',
@@ -58,6 +59,7 @@ function resetForm(): void {
         category: '',
         project_url: '',
     });
+    formKey.value += 1;
 }
 
 function editProject(project: Project): void {
@@ -72,8 +74,14 @@ function editProject(project: Project): void {
 }
 
 function submitProject(): void {
-    isSubmitting.value = true;
     formErrors.value = {};
+
+    if (!form.title.trim()) {
+        formErrors.value.title = 'The title field is required.';
+        return;
+    }
+
+    isSubmitting.value = true;
 
     const options = {
         preserveScroll: true,
@@ -105,6 +113,7 @@ function deleteProject(project: Project): void {
 
     router.delete(`/projects/${project.id}`, {
         preserveScroll: true,
+        onSuccess: resetForm,
     });
 }
 </script>
@@ -140,6 +149,7 @@ function deleteProject(project: Project): void {
                 </p>
 
                 <FormKit
+                    :key="formKey"
                     v-model="form"
                     type="form"
                     :actions="false"
@@ -152,8 +162,6 @@ function deleteProject(project: Project): void {
                         type="text"
                         label="Project title"
                         placeholder="My portfolio project"
-                        validation="required"
-                        validation-visibility="blur"
                         :errors="formErrors.title ? [formErrors.title] : []"
                         :classes="inputClasses"
                     />
