@@ -70,12 +70,10 @@ function formatDate(value: string): string {
                     4th-year BSIS student · Aspiring IT professional
                 </p>
                 <h1
-                    class="max-w-[580px] text-5xl font-semibold leading-tight tracking-tight sm:text-6xl"
+                    class="max-w-[580px] text-5xl leading-tight font-semibold tracking-tight sm:text-6xl"
                 >
                     Hi! I'm
-                    <span class="text-cyan-400"
-                        >Nino Carl M.<br />Larang.</span
-                    >
+                    <span class="text-cyan-400">Nino Carl M.<br />Larang.</span>
                 </h1>
                 <p
                     class="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl"
@@ -118,11 +116,14 @@ function formatDate(value: string): string {
                 class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2"
             >
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
+                    <p
+                        class="text-sm font-semibold tracking-[0.2em] text-cyan-400 uppercase"
+                    >
                         About me
                     </p>
                     <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">
-                        Learning, creating, and solving problems through technology.
+                        Learning, creating, and solving problems through
+                        technology.
                     </h2>
                 </div>
                 <div class="space-y-5 text-lg leading-8 text-slate-300">
@@ -141,7 +142,9 @@ function formatDate(value: string): string {
         </section>
 
         <section id="skills" class="mx-auto max-w-6xl px-5 py-20">
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
+            <p
+                class="text-sm font-semibold tracking-[0.2em] text-cyan-400 uppercase"
+            >
                 Skills & tools
             </p>
             <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">
@@ -160,10 +163,12 @@ function formatDate(value: string): string {
 
         <section id="projects" class="border-t border-white/10 bg-slate-900/40">
             <div class="mx-auto max-w-6xl px-5 py-20">
-                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div
+                    class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+                >
                     <div>
                         <p
-                            class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400"
+                            class="text-sm font-semibold tracking-[0.2em] text-cyan-400 uppercase"
                         >
                             Latest work
                         </p>

@@ -16,50 +16,50 @@ owner can sign in and manage projects from the dashboard.
 
 1. Install PHP and Node dependencies:
 
-   ```bash
-   composer install
-   npm install
-   ```
+    ```bash
+    composer install
+    npm install
+    ```
 
 2. Create the environment file and application key:
 
-   ```bash
-   copy .env.example .env
-   php artisan key:generate
-   ```
+    ```bash
+    copy .env.example .env
+    php artisan key:generate
+    ```
 
 3. Create the SQLite database:
 
-   ```bash
-   New-Item database/database.sqlite -ItemType File
-   ```
+    ```bash
+    New-Item database/database.sqlite -ItemType File
+    ```
 
-   On macOS/Linux, use `touch database/database.sqlite`.
+    On macOS/Linux, use `touch database/database.sqlite`.
 
 4. Configure the demo owner account in `.env`:
 
-   ```env
-   PORTFOLIO_OWNER_EMAIL=owner@example.com
-   PORTFOLIO_OWNER_PASSWORD=password
-   ```
+    ```env
+    PORTFOLIO_OWNER_EMAIL=owner@example.com
+    PORTFOLIO_OWNER_PASSWORD=password
+    ```
 
-   Use a unique password for a deployed application.
+    Use a unique password for a deployed application.
 
 5. Run migrations and seed the owner account:
 
-   ```bash
-   php artisan migrate --seed
-   ```
+    ```bash
+    php artisan migrate --seed
+    ```
 
 6. Build the frontend and start the application:
 
-   ```bash
-   npm run build
-   php artisan serve
-   ```
+    ```bash
+    npm run build
+    php artisan serve
+    ```
 
-   For development with hot reloading, run `composer run dev` in a second
-   terminal.
+    For development with hot reloading, run `composer run dev` in a second
+    terminal.
 
 Open `http://localhost:8000`. Sign in with the owner email and password from
 your `.env` file.

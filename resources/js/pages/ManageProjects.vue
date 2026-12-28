@@ -45,8 +45,7 @@ const isSubmitting = ref(false);
 const inputClasses = {
     outer: 'mb-5',
     label: 'mb-2 block text-sm font-medium text-slate-700',
-    input:
-        'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20',
+    input: 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20',
     message: 'mt-1 text-sm text-red-600',
 };
 
@@ -115,10 +114,14 @@ function deleteProject(project: Project): void {
 
     <div class="space-y-8 p-4 md:p-6">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-600">
+            <p
+                class="text-sm font-semibold tracking-[0.18em] text-cyan-600 uppercase"
+            >
                 Portfolio dashboard
             </p>
-            <h1 class="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
+            <h1
+                class="mt-2 text-3xl font-semibold tracking-tight text-slate-950"
+            >
                 Manage Projects
             </h1>
             <p class="mt-2 max-w-2xl text-slate-600">
@@ -151,9 +154,7 @@ function deleteProject(project: Project): void {
                         placeholder="My portfolio project"
                         validation="required"
                         validation-visibility="blur"
-                        :errors="
-                            formErrors.title ? [formErrors.title] : []
-                        "
+                        :errors="formErrors.title ? [formErrors.title] : []"
                         :classes="inputClasses"
                     />
                     <FormKit
@@ -175,9 +176,7 @@ function deleteProject(project: Project): void {
                         label="Category"
                         placeholder="Web application"
                         :errors="
-                            formErrors.category
-                                ? [formErrors.category]
-                                : []
+                            formErrors.category ? [formErrors.category] : []
                         "
                         :classes="inputClasses"
                     />
@@ -256,9 +255,7 @@ function deleteProject(project: Project): void {
                             class="flex flex-col justify-between gap-4 sm:flex-row"
                         >
                             <div>
-                                <div
-                                    class="flex flex-wrap items-center gap-2"
-                                >
+                                <div class="flex flex-wrap items-center gap-2">
                                     <h3 class="font-semibold text-slate-950">
                                         {{ project.title }}
                                     </h3>
