@@ -5,6 +5,7 @@
 *.html diff=html
 *.md diff=markdown
 *.php diff=php
+resources/js/app.js linguist-language=JavaScript linguist-detectable=true
 
 CHANGELOG.md export-ignore
 README.md export-ignore
