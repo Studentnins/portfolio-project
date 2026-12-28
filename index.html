@@ -3,26 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title> 
+    <title>My portfolio</title> 
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body style="background-image: url('image/background.jpg');">
+<body>
+    <!-- ACTIVITY 6: Navigation Menu -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="#top" class="nav-logo">My Portfolio</a>
+                <ul class="nav-links">
+                    <li><a href="#top" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#card" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#education" class="nav-link">Experience</a></li>
+                    <li><a href="#contact" class="nav-link">Contact me</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <img class="profile" src="image/profile.jpg" alt="Profile" width="300">
-
-    <div class="content">
+    <div class="content" id="top">
+        <img class="profile" src="image/profile.jpg" alt="Profile" width="300">
+        <div class="text">
         <h1>Hi! I'm Nino Carl M. Larang</h1>
         <b>I am a 4th-year BSIS student passionate about technology, web development, and information systems. I enjoy learning new skills, building projects, and using technology to create practical solutions.</b>
         <p>Aspiring IT Professional | BSIS Student | Web & System Development</p>
 
     </div>
+    </div>
+    </div>
 
     <a href="#about" id="button"> Learn More About Me</a>
-    
+
+
+
     <section class="about" id="about">
             <div class="about-container">
-
-        <div class="about-box">
+        <div class="about-text">
             <h3>About Me</h3>
             
             <p>
@@ -31,29 +48,217 @@
             </p>
         </div>
 
-        <div class="about-box">
+           <div class="about-text">
             <h3>Hobbies & Interests</h3>
             <p>
                I enjoy exploring technology, developing websites, learning programming, listening to music, and discovering new things. I also like working on creative projects that allow me to improve my technical skills.
             </p>
         </div>
 
-        <div class="about-box">
+        <div class="about-text">
             <h3>Goals</h3>
             <p>
                 My goal is to continue improving my skills in information systems and web development, gain real-world experience, and build a successful career in the technology industry.
             </p>
         </div>
 
-        <div class="about-box">
+        <div class="about-text">
             <h3>Personal Background</h3>
             <p>
                 I am a BSIS student who values continuous learning, creativity, and personal growth. My academic journey has helped me develop my technical, problem-solving, and teamwork skills while preparing me for my future career.
             </p>
-        </div>
 
-         </div>
+        </div>
+        </div>
     </section>
-    
+
+        <section class="card" id="card">
+            <div class="card-container">
+                <div class="card-text">
+            <h3>Skill Background</h3>
+             <p>
+               As a 4th-year BSIS student, I’ve grown my skills in coding, system design, and collaborative problem-solving. I focus on turning ideas into functional solutions and keep learning new tools to grow as an IT professional.
+            </p>
+            </div>
+
+            <div class="skill-grid">
+
+            <!-- Card 1 -->
+             
+            <div class='skill-box'>
+            <div class="skill-card">
+                <h3>Web Development</h3>
+                <img class="skill-profile" src="image/skill1.jpg" alt="Profile" width="300">
+                <p>Building responsive and functional websites using HTML, CSS, and JavaScript.</p>
+            </div>
+            </div>
+            <!-- Card 2 -->
+             
+            <div class='skill-box'>
+            <div class="skill-card">
+                <h3>Basic Programming</h3>
+                <img class="skill-profile" src="image/skill2.jpg" alt="Profile" width="300">
+                <p>Building projects with basic C, HTML, Vue.js, and Laravel — writing clean, working code.</p>
+            </div>
+            </div>
+            <!-- Card 3 -->
+             
+            <div class='skill-box'>
+            <div class="skill-card">
+                <h3>Phone & Gadget Repair</h3>
+                <img class="skill-profile" src="image/skill3.jpg" alt="Profile" width="300">
+                <p>Diagnosing & repairing smartphones and gadgets professionally.</p>
+            </div>
+            </div>
+            <!-- Card 4 -->
+            <div class='skill-box'>
+            <div class="skill-card">
+                <h3>Problem Solving</h3>
+                <img class="skill-profile" src="image/skill4.jpg" alt="Profile" width="300">
+                <p>Analyzing issues and creating practical, logical solutions.</p>
+            </div>
+            </div>
+            <!-- Card 5 -->
+             
+            <div class='skill-box'>
+            <div class="skill-card">
+                <h3>Teamwork</h3>
+                <img class="skill-profile" src="image/skill5.jpg" alt="Profile" width="300">
+                <p>Collaborating effectively on group projects and team-based tasks.</p>
+            </div>
+            </div>
+            <!-- Card 6 -->
+             
+            <div class='skill-box'>
+            <div class="skill-card">
+                <h3>Continuous Learning</h3>
+                <img class="skill-profile" src="image/skill6.jpg" alt="Profile" width="300">
+                <p>Learning new skills outside my course — from gadget repair to hands-on practical abilities.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+</section>
+
+        <!-- ACTIVITY 4: Projects Section -->
+        <section class="projects" id="projects">
+            <h2>My Projects</h2>
+            <div class="projects-grid">
+                <!-- Project Card 1 -->
+                <div class="project-card">
+                    <img class="project-img" src="image/project1.png" alt="SBFP System">
+                    <h3>SBFP Management System</h3>
+                    <p>A web-based feeding program management system built with Laravel & Vue.js.</p>
+                    <div class="tech-stack">
+                        <span>Laravel</span>
+                        <span>Vue.js</span>
+                        <span>MySQL</span>
+                         <span>XAMPP</span>
+                          <span>PhpMyAdmin</span>
+                    </div>
+                    <a href="https://github.com/shhnny/sbfp-laravel-vue-finalproject" target="_blank" class="project-link">View Code →</a>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card">
+                    <img class="project-img" src="image/project2.png" alt="Personal Portfolio">
+                    <h3>Personal Portfolio</h3>
+                    <p>Responsive personal portfolio website built with HTML, CSS.</p>
+                    <div class="tech-stack">
+                        <span>HTML5</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="https://github.com/Studentnins/portfolio-project" target="_blank" class="project-link">View Code →</a>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card">
+                    <img class="project-img" src="image/project3.png" alt="Student Record System">
+                    <h3>Gotham Garage</h3>
+                    <p>A vehicle merch service interface designed and prototyped using Figma.</p>
+                    <div class="tech-stack">
+                       <span>Figma</span>
+                        <span>UI/UX Design</span>
+                        <span>Prototyping</span>
+                    </div>
+                    <a href="https://www.figma.com/design/Estz8JuiGNjZJFhss907lY/Gotham-Garage?node-id=0-1&p=f&t=iZRsaOjNrlhSsmTy-0" target="_blank" class="project-link">View Code →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY 5: Education & Experience Section -->
+        <section class="education" id="education">
+            <h2>Education & Experience</h2>
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Degree / Education</th>
+                            <th>Institution / School</th>
+                            <th>Year / Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Bachelor of Science in Information Systems</td>
+                            <td>Caraga State University</td>
+                            <td>4th Year — Currently Enrolled</td>
+                        </tr>
+                        <tr>
+                            <td>Senior High School — STEM Strand</td>
+                            <td>Your Senior High School</td>
+                            <td>Graduated</td>
+                        </tr>
+                        <tr>
+                            <td>Web Development & Programming Skills</td>
+                            <td>Self-Learning & School Projects</td>
+                            <td>Ongoing</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+             </div>
+        </section>
+
+        <!-- ACTIVITY 7: Contact Section -->
+        <section class="contact" id="contact">
+            <h2>Get In Touch</h2>
+            <p class="contact-subtitle">Have a question or want to work together? Send me a message!</p>
+
+         <!-- My forms -->
+             <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+            <div class="form-group">
+                <label for="email">Your Email *</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject *</label>
+                <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your Message *</label>
+                <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+            </div>
+
+                <button type="submit" class="send-btn">Send Message</button>
+             </form>
+               
+        </section>
+
+            <footer class="site-footer">
+                <p>&copy; 2026 Nino Carl M. Larang. All rights reserved.</p>
+                <p>Built with HTML, CSS & dedication 🤍</p>
+            </footer>
 </body>
+
 </html>
